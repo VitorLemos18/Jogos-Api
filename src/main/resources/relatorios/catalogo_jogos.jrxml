@@ -1,0 +1,73 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.0  -->
+<jasperReport name="catalogo_jogos" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="8d05edb6-0923-4350-85b1-91a57c562b6d">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<query language="sql"><![CDATA[]]></query>
+	<field name="titulo" class="java.lang.String"/>
+	<field name="nomeEstudio" class="java.lang.String"/>
+	<field name="dataLancamento" class="java.time.LocalDate"/>
+	<field name="preco" class="java.math.BigDecimal"/>
+	<field name="quantidade" class="java.lang.Integer"/>
+	<group name="grpEstudio">
+		<expression><![CDATA[$F{nomeEstudio}]]></expression>
+		<groupHeader>
+			<band height="51">
+				<element kind="textField" uuid="ab360a0e-612e-4d93-8247-407897d0d177" x="60" y="0" width="200" height="40">
+					<expression><![CDATA["Estúdio: " + $F{nomeEstudio}]]></expression>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="50">
+				<element kind="textField" uuid="ed9d6550-e2c3-4fd0-b03a-69179796a285" x="60" y="0" width="200" height="40">
+					<expression><![CDATA["Jogos do estúdio: " + $V{grpEstudio_COUNT}]]></expression>
+				</element>
+			</band>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="84" splitType="Stretch">
+		<element kind="textField" uuid="1cd06212-c649-4375-8cd4-a807330a6bdf" x="120" y="27" width="300" height="42" fontSize="25.0" hTextAlign="Center">
+			<expression><![CDATA["Catalogo De jogos"
+]]></expression>
+		</element>
+	</title>
+	<pageHeader height="40" splitType="Stretch"/>
+	<columnHeader height="61" splitType="Stretch">
+		<element kind="staticText" uuid="cd29e428-c359-4b8c-9d4b-552cbe2c2007" x="60" y="0" width="100" height="30">
+			<text><![CDATA[Titulo do Jogo]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="37b5d8a0-d4fa-4a5e-9ae3-8bc5c2ace04c"/>
+		</element>
+		<element kind="staticText" uuid="cfdea755-497a-41af-b8ac-68177d37a0cb" x="200" y="0" width="100" height="30">
+			<text><![CDATA[Data do Lançamento]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="fec26e37-0de7-4585-a8f2-161297373bbe"/>
+		</element>
+		<element kind="staticText" uuid="36e74db1-afb7-46c3-973f-3fbdf8f26255" x="430" y="0" width="100" height="30">
+			<text><![CDATA[Preço]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3e2c5ed2-8f7e-4d8d-aa9f-59dd68e5c7db"/>
+		</element>
+		<element kind="staticText" uuid="41d1238f-5455-4c79-b2ea-a9857526fb0b" x="320" y="0" width="100" height="30">
+			<text><![CDATA[Quantidade]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f4f7eab7-f475-48b5-8228-891ab1e85a2a"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="49" splitType="Stretch">
+			<element kind="textField" uuid="ae77b08b-b86b-48f1-8ed9-85c45dd57991" x="60" y="0" width="100" height="30" blankWhenNull="true">
+				<expression><![CDATA[$F{titulo}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="37b5d8a0-d4fa-4a5e-9ae3-8bc5c2ace04c"/>
+			</element>
+			<element kind="textField" uuid="d3e30b6b-a87f-40db-a3cd-4190ea951fad" x="200" y="0" width="100" height="30" blankWhenNull="true">
+				<expression><![CDATA[$F{dataLancamento} != null ? $F{dataLancamento}.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")) : ""]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="fec26e37-0de7-4585-a8f2-161297373bbe"/>
+			</element>
+			<element kind="textField" uuid="327836cd-27c7-40e0-9b8f-09116747e6ca" x="430" y="0" width="100" height="30" pattern="#,##0.00" blankWhenNull="true">
+				<expression><![CDATA[$F{preco}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3e2c5ed2-8f7e-4d8d-aa9f-59dd68e5c7db"/>
+			</element>
+			<element kind="textField" uuid="a061da5f-9740-461f-8055-00b489cdbb58" x="320" y="0" width="100" height="30" blankWhenNull="true">
+				<expression><![CDATA[$F{quantidade}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f4f7eab7-f475-48b5-8228-891ab1e85a2a"/>
+			</element>
+		</band>
+	</detail>
+</jasperReport>
