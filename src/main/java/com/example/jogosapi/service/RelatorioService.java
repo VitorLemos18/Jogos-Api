@@ -2,6 +2,7 @@ package com.example.jogosapi.service;
 
 import com.example.jogosapi.database.repository.JogoRepository;
 import com.example.jogosapi.dto.JogoRelatorioDto;
+import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import net.sf.jasperreports.engine.*;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -23,6 +24,8 @@ public class RelatorioService {
 
     private final JogoRepository jogoRepository;
 
+    private JasperReport catalogoJogos;
+
     @Transactional(readOnly = true)
     public byte[] gerarCatalogoJogos() throws JRException, IOException {
 
@@ -41,6 +44,15 @@ public class RelatorioService {
             return JasperExportManager.exportReportToPdf(print);
         }
 
+    }
+
+    @PostConstruct
+    void compilarRelatorios(){
+        try(InputStream jrxml = new ClassPathResource("relatorios/catalo_jogos.jrxml").getInputStream()){
+            catalogoJogos = JasperCompileManager.compileReport(jrxml);
+        }catch(JRException | IOException e ){
+            throw new IllegalStateException("Erro ao compilar o catalogo_jogos.jrxml", e);
+        }
     }
 
 }
